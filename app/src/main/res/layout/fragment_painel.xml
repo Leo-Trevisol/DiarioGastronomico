@@ -61,6 +61,7 @@
         </LinearLayout>
 
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:layout_marginBottom="12dp" android:text="Avaliações recentes" android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="18sp"/>
+        <TextView android:id="@+id/txtVazio" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="24dp" android:gravity="center" android:text="Nenhuma avaliação recebida ainda." android:textColor="@color/text_secondary" android:textSize="14sp" android:visibility="gone"/>
         <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerAvaliacoes" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false"/>
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

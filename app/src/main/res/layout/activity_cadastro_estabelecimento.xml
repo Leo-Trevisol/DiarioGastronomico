@@ -17,40 +17,50 @@
     <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingBottom="20dp">
 
-            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="160dp" app:cardCornerRadius="18dp" app:cardElevation="0dp">
+            <com.google.android.material.card.MaterialCardView android:id="@+id/btnTrocarCapa" android:layout_width="match_parent" android:layout_height="160dp" app:cardCornerRadius="18dp" app:cardElevation="0dp" android:clickable="true" android:focusable="true">
                 <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
-                    <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/ph_cover_1"/>
+                    <ImageView android:id="@+id/imgCapa" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:contentDescription="Capa"/>
                     <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="#59000000"/>
                     <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_pill_white" android:paddingHorizontal="16dp" android:paddingVertical="9dp">
                         <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_camera" app:tint="@color/brand_primary"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Alterar foto de capa" android:textColor="@color/brand_primary" android:textStyle="bold" android:textSize="14sp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Trocar foto de capa" android:textColor="@color/brand_primary" android:textStyle="bold" android:textSize="14sp"/>
                     </LinearLayout>
                 </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Diario.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:hint="Nome fantasia" app:startIconDrawable="@drawable/ic_restaurant" app:startIconTint="@color/text_secondary">
-                <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Cantina della Nonna"/>
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/edNome" android:layout_width="match_parent" android:layout_height="wrap_content"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Diario.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:hint="Descrição">
-                <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="100dp" android:gravity="top|start" android:inputType="textMultiLine" android:padding="6dp" android:text="Cantina de família com receitas tradicionais italianas e massas artesanais feitas na hora."/>
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/edDescricao" android:layout_width="match_parent" android:layout_height="100dp" android:gravity="top|start" android:inputType="textMultiLine" android:padding="6dp"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Diario.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:hint="Tipo de culinária" app:startIconDrawable="@drawable/ic_category" app:startIconTint="@color/text_secondary">
-                <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Italiana"/>
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/edCategoria" android:layout_width="match_parent" android:layout_height="wrap_content"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Diario.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:hint="Endereço" app:startIconDrawable="@drawable/ic_location" app:startIconTint="@color/text_secondary">
-                <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Rua Sinimbu, 1450 - Centro"/>
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/edEndereco" android:layout_width="match_parent" android:layout_height="wrap_content"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Diario.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:hint="Telefone" app:startIconDrawable="@drawable/ic_phone" app:startIconTint="@color/text_secondary">
-                <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="phone" android:text="(54) 3333-1450"/>
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/edTelefone" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="phone"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Diario.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:hint="Horário de funcionamento" app:startIconDrawable="@drawable/ic_clock" app:startIconTint="@color/text_secondary">
-                <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Seg a Sáb · 11h às 23h"/>
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/edHorario" android:layout_width="match_parent" android:layout_height="wrap_content"/>
             </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.card.MaterialCardView style="@style/Widget.Diario.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Aberto agora" android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="15sp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Exibir o estabelecimento como aberto" android:textColor="@color/text_secondary" android:textSize="12sp"/>
+                    </LinearLayout>
+                    <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchAberto" android:layout_width="wrap_content" android:layout_height="wrap_content" app:thumbTint="@color/white" app:trackTint="@color/brand_primary"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.button.MaterialButton android:id="@+id/btnDesativar" style="@style/Widget.Diario.Button.Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Desativar estabelecimento" android:textColor="@color/danger"/>
         </LinearLayout>

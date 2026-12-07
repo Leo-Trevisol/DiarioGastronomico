@@ -34,6 +34,8 @@
 
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:layout_marginBottom="12dp" android:text="Histórico" android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="16sp"/>
 
+        <TextView android:id="@+id/txtVazio" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="24dp" android:gravity="center" android:text="Você ainda não registrou nenhuma experiência." android:textColor="@color/text_secondary" android:textSize="14sp" android:visibility="gone"/>
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerDiario"
             android:layout_width="match_parent"

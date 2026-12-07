@@ -14,7 +14,7 @@ import java.util.List;
 
 import br.com.ftec.diariogastronomico.R;
 import br.com.ftec.diariogastronomico.model.Avaliacao;
-import br.com.ftec.diariogastronomico.model.Foto;
+import br.com.ftec.diariogastronomico.util.Imagens;
 import br.com.ftec.diariogastronomico.util.Ui;
 
 public class AvaliacaoAdapter extends RecyclerView.Adapter<AvaliacaoAdapter.VH> {
@@ -37,45 +37,36 @@ public class AvaliacaoAdapter extends RecyclerView.Adapter<AvaliacaoAdapter.VH> 
     @Override
     public void onBindViewHolder(@NonNull VH h, int position) {
         Avaliacao a = itens.get(position);
-        h.imgAvatar.setImageResource(a.getAutorFoto());
+        h.imgAvatar.setImageResource(Imagens.resolver(a.getAutorFoto()));
         h.txtNome.setText(a.getAutorNome());
-        h.txtData.setText(a.getData());
         h.txtComentario.setText(a.getComentario());
-        if (mostrarTipo) {
+
+        String data = a.getDataFormatada();
+        if (a.getAlvoNome() != null && !a.getAlvoNome().isEmpty()) {
+            data = data + " · " + a.getAlvoNome();
+        }
+        h.txtData.setText(data);
+
+        if (mostrarTipo && a.getTipo() != null) {
             h.txtTipo.setVisibility(View.VISIBLE);
             h.txtTipo.setText(a.getTipo().getRotulo());
         } else {
             h.txtTipo.setVisibility(View.GONE);
         }
         Ui.renderStars(h.layoutStars, a.getNota(), 14);
-
-        h.layoutFotos.removeAllViews();
-        if (a.getFotos().isEmpty()) {
-            h.layoutFotos.setVisibility(View.GONE);
-        } else {
-            h.layoutFotos.setVisibility(View.VISIBLE);
-            float d = h.itemView.getResources().getDisplayMetrics().density;
-            int size = Math.round(72 * d);
-            int gap = Math.round(8 * d);
-            for (Foto f : a.getFotos()) {
-                ImageView iv = new ImageView(h.itemView.getContext());
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
-                lp.setMarginEnd(gap);
-                iv.setLayoutParams(lp);
-                iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                iv.setImageResource(f.getImagem());
-                h.layoutFotos.addView(iv);
-            }
-        }
+        h.layoutFotos.setVisibility(View.GONE);
     }
 
     @Override
-    public int getItemCount() { return itens.size(); }
+    public int getItemCount() {
+        return itens.size();
+    }
 
     static class VH extends RecyclerView.ViewHolder {
         final ImageView imgAvatar;
         final TextView txtNome, txtTipo, txtData, txtComentario;
         final LinearLayout layoutStars, layoutFotos;
+
         VH(@NonNull View v) {
             super(v);
             imgAvatar = v.findViewById(R.id.imgAvatar);

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg"
+    tools:context=".ConfiguracoesActivity">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:paddingVertical="14dp">
+        <ImageView android:id="@+id/btnVoltar" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_circle_soft" android:padding="9dp" android:src="@drawable/ic_arrow_back" app:tint="@color/text_primary" android:contentDescription="Voltar"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:text="Configurações" android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="20sp"/>
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingBottom="24dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Aparência" android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="16sp"/>
+            <com.google.android.material.card.MaterialCardView style="@style/Widget.Diario.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+                <RadioGroup android:id="@+id/grupoTema" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="8dp">
+                    <RadioButton android:id="@+id/temaSistema" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="10dp" android:text="Padrão do sistema" android:textColor="@color/text_primary" android:textSize="15sp"/>
+                    <RadioButton android:id="@+id/temaClaro" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="10dp" android:text="Claro" android:textColor="@color/text_primary" android:textSize="15sp"/>
+                    <RadioButton android:id="@+id/temaEscuro" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="10dp" android:text="Escuro" android:textColor="@color/text_primary" android:textSize="15sp"/>
+                </RadioGroup>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="Conta" android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="16sp"/>
+            <com.google.android.material.card.MaterialCardView style="@style/Widget.Diario.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                    <TextView android:id="@+id/txtContaNome" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="15sp"/>
+                    <TextView android:id="@+id/txtContaEmail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="@color/text_secondary" android:textSize="13sp"/>
+                    <TextView android:id="@+id/txtContaTipo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_pill_brand" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:textColor="@color/brand_primary" android:textStyle="bold" android:textSize="12sp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="Sobre" android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="16sp"/>
+            <com.google.android.material.card.MaterialCardView style="@style/Widget.Diario.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Diário Gastronômico — versão 1.0" android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="15sp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Trabalho da disciplina de Programação Mobile — Uniftec.\nGustavo Longo, Leonardo Trevisol e Viktor Rogalski." android:textColor="@color/text_secondary" android:textSize="13sp" android:lineSpacingMultiplier="1.2"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Dados armazenados no Firebase (Authentication e Cloud Firestore)." android:textColor="@color/text_secondary" android:textSize="13sp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnSair" style="@style/Widget.Diario.Button.Outlined" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="Sair da conta" android:textColor="@color/danger" app:strokeColor="@color/danger" app:icon="@drawable/ic_logout" app:iconTint="@color/danger" app:iconGravity="textStart"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

@@ -11,13 +11,15 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
 import br.com.ftec.diariogastronomico.R;
-import br.com.ftec.diariogastronomico.model.Foto;
+import br.com.ftec.diariogastronomico.util.Imagens;
 
 public class FotoAdapter extends RecyclerView.Adapter<FotoAdapter.VH> {
 
-    private final List<Foto> itens;
+    private final List<String> itens;
 
-    public FotoAdapter(List<Foto> itens) { this.itens = itens; }
+    public FotoAdapter(List<String> itens) {
+        this.itens = itens;
+    }
 
     @NonNull
     @Override
@@ -28,14 +30,20 @@ public class FotoAdapter extends RecyclerView.Adapter<FotoAdapter.VH> {
 
     @Override
     public void onBindViewHolder(@NonNull VH h, int position) {
-        h.imgFoto.setImageResource(itens.get(position).getImagem());
+        h.imgFoto.setImageResource(Imagens.resolver(itens.get(position)));
     }
 
     @Override
-    public int getItemCount() { return itens.size(); }
+    public int getItemCount() {
+        return itens.size();
+    }
 
     static class VH extends RecyclerView.ViewHolder {
         final ImageView imgFoto;
-        VH(@NonNull View v) { super(v); imgFoto = v.findViewById(R.id.imgFoto); }
+
+        VH(@NonNull View v) {
+            super(v);
+            imgFoto = v.findViewById(R.id.imgFoto);
+        }
     }
 }

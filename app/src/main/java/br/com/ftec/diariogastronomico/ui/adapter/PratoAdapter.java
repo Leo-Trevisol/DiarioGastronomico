@@ -14,10 +14,13 @@ import java.util.Locale;
 
 import br.com.ftec.diariogastronomico.R;
 import br.com.ftec.diariogastronomico.model.Prato;
+import br.com.ftec.diariogastronomico.util.Imagens;
 
 public class PratoAdapter extends RecyclerView.Adapter<PratoAdapter.VH> {
 
-    public interface OnClick { void onClick(Prato prato); }
+    public interface OnClick {
+        void onClick(Prato prato);
+    }
 
     private final List<Prato> itens;
     private final OnClick listener;
@@ -37,21 +40,26 @@ public class PratoAdapter extends RecyclerView.Adapter<PratoAdapter.VH> {
     @Override
     public void onBindViewHolder(@NonNull VH h, int position) {
         Prato p = itens.get(position);
-        h.imgPrato.setImageResource(p.getFoto());
+        h.imgPrato.setImageResource(Imagens.resolver(p.getFoto()));
         h.txtNome.setText(p.getNome());
         h.txtDescricao.setText(p.getDescricao());
         h.txtPreco.setText(p.getPrecoFormatado());
         h.txtNota.setText(String.format(Locale.getDefault(), "%.1f", p.getNotaMedia()));
-        h.root.setOnClickListener(v -> { if (listener != null) listener.onClick(p); });
+        h.root.setOnClickListener(v -> {
+            if (listener != null) listener.onClick(p);
+        });
     }
 
     @Override
-    public int getItemCount() { return itens.size(); }
+    public int getItemCount() {
+        return itens.size();
+    }
 
     static class VH extends RecyclerView.ViewHolder {
         final View root;
         final ImageView imgPrato;
         final TextView txtNome, txtDescricao, txtPreco, txtNota;
+
         VH(@NonNull View v) {
             super(v);
             root = v.findViewById(R.id.itemRoot);

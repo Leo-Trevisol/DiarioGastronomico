@@ -27,7 +27,8 @@
                 </com.google.android.material.chip.ChipGroup>
             </HorizontalScrollView>
 
-            <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerCardapio" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="20dp" android:clipToPadding="false" android:layout_marginTop="14dp" android:nestedScrollingEnabled="false"/>
+            <TextView android:id="@+id/txtVazio" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="24dp" android:gravity="center" android:text="Nenhum prato cadastrado ainda." android:textColor="@color/text_secondary" android:textSize="14sp" android:visibility="gone"/>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerCardapio" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="20dp" android:clipToPadding="false" android:layout_marginTop="14dp" android:nestedScrollingEnabled="false"/>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 

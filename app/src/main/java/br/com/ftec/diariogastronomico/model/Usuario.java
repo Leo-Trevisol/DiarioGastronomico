@@ -1,23 +1,65 @@
 package br.com.ftec.diariogastronomico.model;
 
+import com.google.firebase.firestore.Exclude;
+
 import java.io.Serializable;
 
 public abstract class Usuario implements Serializable {
 
-    protected String id;
-    protected String nome;
-    protected String email;
-    protected int fotoPerfil;
+    private String id;
+    private String nome;
+    private String email;
+    private String fotoPerfil;
+    private TipoUsuario tipo;
 
-    public Usuario(String id, String nome, String email, int fotoPerfil) {
+    public Usuario() {
+    }
+
+    @Exclude
+    public String getId() {
+        return id;
+    }
+
+    @Exclude
+    public void setId(String id) {
         this.id = id;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
         this.nome = nome;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getFotoPerfil() {
+        return fotoPerfil;
+    }
+
+    public void setFotoPerfil(String fotoPerfil) {
         this.fotoPerfil = fotoPerfil;
     }
 
-    public String getId() { return id; }
-    public String getNome() { return nome; }
-    public String getEmail() { return email; }
-    public int getFotoPerfil() { return fotoPerfil; }
+    public TipoUsuario getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(TipoUsuario tipo) {
+        this.tipo = tipo;
+    }
+
+    @Exclude
+    public String getPrimeiroNome() {
+        if (nome == null || nome.trim().isEmpty()) return "";
+        return nome.trim().split(" ")[0];
+    }
 }

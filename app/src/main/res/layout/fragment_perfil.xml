@@ -23,7 +23,7 @@
             <View android:layout_width="1dp" android:layout_height="34dp" android:layout_gravity="center_vertical" android:background="@color/outline"/>
             <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/txtStatFav" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="20sp"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Favoritos" android:textColor="@color/text_secondary" android:textSize="12sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nota média" android:textColor="@color/text_secondary" android:textSize="12sp"/>
             </LinearLayout>
             <View android:layout_width="1dp" android:layout_height="34dp" android:layout_gravity="center_vertical" android:background="@color/outline"/>
             <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
@@ -43,11 +43,6 @@
                 <LinearLayout android:id="@+id/rowFavoritos" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="14dp" android:paddingHorizontal="14dp" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
                     <ImageView android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_circle_soft" android:padding="10dp" android:src="@drawable/ic_favorite" app:tint="@color/brand_primary"/>
                     <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:text="Favoritos" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold"/>
-                    <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_chevron_right" app:tint="@color/text_secondary"/>
-                </LinearLayout>
-                <LinearLayout android:id="@+id/rowNotificacoes" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="14dp" android:paddingHorizontal="14dp" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">
-                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_circle_soft" android:padding="10dp" android:src="@drawable/ic_calendar" app:tint="@color/brand_primary"/>
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:text="Notificações" android:textColor="@color/text_primary" android:textSize="15sp" android:textStyle="bold"/>
                     <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_chevron_right" app:tint="@color/text_secondary"/>
                 </LinearLayout>
                 <LinearLayout android:id="@+id/rowConfig" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="14dp" android:paddingHorizontal="14dp" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground">

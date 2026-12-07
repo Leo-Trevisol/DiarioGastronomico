@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg"
+    tools:context=".EditarPerfilActivity">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:paddingVertical="14dp">
+        <ImageView android:id="@+id/btnVoltar" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_circle_soft" android:padding="9dp" android:src="@drawable/ic_arrow_back" app:tint="@color/text_primary" android:contentDescription="Voltar"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:text="Editar perfil" android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="20sp"/>
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingBottom="20dp">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center" android:paddingVertical="10dp">
+                <ImageView android:id="@+id/imgAvatar" android:layout_width="104dp" android:layout_height="104dp" android:contentDescription="Avatar"/>
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnTrocarAvatar" style="@style/Widget.Diario.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Trocar avatar" app:icon="@drawable/ic_camera" app:iconGravity="textStart"/>
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Diario.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="Nome de exibição" app:startIconDrawable="@drawable/ic_person" app:startIconTint="@color/text_secondary">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/edNome" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPersonName"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Diario.Input" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:hint="E-mail" app:startIconDrawable="@drawable/ic_email" app:startIconTint="@color/text_secondary">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/edEmail" android:layout_width="match_parent" android:layout_height="wrap_content" android:enabled="false" android:inputType="textEmailAddress"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="O e-mail é usado para entrar e não pode ser alterado." android:textColor="@color/text_secondary" android:textSize="12sp"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:background="@color/surface" android:paddingHorizontal="20dp" android:paddingVertical="12dp" android:elevation="10dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSalvar" style="@style/Widget.Diario.Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Salvar alterações" app:icon="@drawable/ic_check_circle" app:iconGravity="textStart"/>
+    </LinearLayout>
+</LinearLayout>
