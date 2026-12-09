@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Locale;
 
 import br.com.ftec.diariogastronomico.CadastroEstabelecimentoActivity;
+import br.com.ftec.diariogastronomico.ConfiguracoesActivity;
 import br.com.ftec.diariogastronomico.CadastroPratoActivity;
 import br.com.ftec.diariogastronomico.R;
 import br.com.ftec.diariogastronomico.data.AvaliacaoRepository;
@@ -67,6 +68,9 @@ public class PainelFragment extends Fragment {
         });
         v.findViewById(R.id.actEditarEstab).setOnClickListener(x ->
                 startActivity(new Intent(requireContext(), CadastroEstabelecimentoActivity.class)));
+
+        v.findViewById(R.id.btnConfiguracoes).setOnClickListener(x ->
+                startActivity(new Intent(requireContext(), ConfiguracoesActivity.class)));
 
         return v;
     }
