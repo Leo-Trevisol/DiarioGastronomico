@@ -1,8 +1,8 @@
 package br.com.ftec.diariogastronomico;
 
 import android.content.Intent;
-import android.os.Bundle;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -11,12 +11,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.google.android.material.bottomnavigation.BottomNavigationView;
+import br.com.ftec.diariogastronomico.model.Cliente;
+import br.com.ftec.diariogastronomico.model.TipoUsuario;
 
-/**
- * Activity base: edge-to-edge, tratamento de insets e helpers de navegação.
- * As telas são mockadas — a lógica aqui apenas navega entre as activities.
- */
 public abstract class BaseActivity extends AppCompatActivity {
 
     protected void init(int layoutRes) {
@@ -33,7 +30,6 @@ public abstract class BaseActivity extends AppCompatActivity {
         }
     }
 
-    /** Telas com foto de capa em tela cheia sobrescrevem para false. */
     protected boolean applyTopInset() {
         return true;
     }
@@ -51,35 +47,27 @@ public abstract class BaseActivity extends AppCompatActivity {
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
     }
 
-    protected void bindConsumerNav(int selfId) {
-        BottomNavigationView nav = findViewById(R.id.bottomNav);
-        if (nav == null) return;
-        nav.setSelectedItemId(selfId);
-        nav.setOnItemSelectedListener(item -> {
-            int id = item.getItemId();
-            if (id == selfId) return true;
-            if (id == R.id.nav_explorar) go(ExplorarActivity.class);
-            else if (id == R.id.nav_diario) go(DiarioActivity.class);
-            else if (id == R.id.nav_perfil) go(PerfilActivity.class);
-            overridePendingTransition(0, 0);
-            finish();
-            return true;
-        });
+    protected void erro(Exception e) {
+        String msg = e != null && e.getMessage() != null ? e.getMessage() : "Ocorreu um erro";
+        Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
     }
 
-    protected void bindRestaurantNav(int selfId) {
-        BottomNavigationView nav = findViewById(R.id.bottomNav);
-        if (nav == null) return;
-        nav.setSelectedItemId(selfId);
-        nav.setOnItemSelectedListener(item -> {
-            int id = item.getItemId();
-            if (id == selfId) return true;
-            if (id == R.id.nav_painel) go(RestaurantePainelActivity.class);
-            else if (id == R.id.nav_cardapio) go(GerenciarCardapioActivity.class);
-            else if (id == R.id.nav_avaliacoes) go(AvaliacoesRecebidasActivity.class);
-            overridePendingTransition(0, 0);
-            finish();
-            return true;
-        });
+    protected String texto(int id) {
+        EditText campo = findViewById(id);
+        return campo == null || campo.getText() == null ? "" : campo.getText().toString().trim();
+    }
+
+    protected void preencher(int id, String valor) {
+        EditText campo = findViewById(id);
+        if (campo != null) campo.setText(valor == null ? "" : valor);
+    }
+
+    protected void irParaHome(Cliente conta) {
+        Class<?> destino = conta != null && conta.getTipo() == TipoUsuario.RESTAURANTE
+                ? RestauranteHostActivity.class
+                : ConsumidorHostActivity.class;
+        Intent i = new Intent(this, destino);
+        i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(i);
     }
 }
