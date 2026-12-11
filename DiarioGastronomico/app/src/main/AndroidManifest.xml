@@ -2,7 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+        <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <application
+        android:name=".DiarioApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -20,25 +24,21 @@
             </intent-filter>
         </activity>
 
-        <!-- Autenticação -->
         <activity android:name=".LoginActivity" android:exported="false" />
         <activity android:name=".CadastroActivity" android:exported="false" />
 
-        <!-- Consumidor -->
-        <activity android:name=".ExplorarActivity" android:exported="false" />
+        <activity android:name=".ConsumidorHostActivity" android:exported="false" />
+        <activity android:name=".RestauranteHostActivity" android:exported="false" />
+
         <activity android:name=".RestauranteDetalheActivity" android:exported="false" />
         <activity android:name=".PratoDetalheActivity" android:exported="false" />
         <activity android:name=".AvaliarActivity" android:exported="false" />
-        <activity android:name=".DiarioActivity" android:exported="false" />
-        <activity android:name=".PerfilActivity" android:exported="false" />
-
-        <!-- Restaurante -->
-        <activity android:name=".RestaurantePainelActivity" android:exported="false" />
-        <activity android:name=".GerenciarCardapioActivity" android:exported="false" />
         <activity android:name=".CadastroEstabelecimentoActivity" android:exported="false" />
         <activity android:name=".CadastroPratoActivity" android:exported="false" />
-        <activity android:name=".AvaliacoesRecebidasActivity" android:exported="false" />
 
+        <activity android:name=".EditarPerfilActivity" android:exported="false" />
+        <activity android:name=".FavoritosActivity" android:exported="false" />
+        <activity android:name=".ConfiguracoesActivity" android:exported="false" />
     </application>
 
 </manifest>

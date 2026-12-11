@@ -1,0 +1,41 @@
+# Android / IntelliJ
+**/*.iml
+**/.gradle
+**/local.properties
+**/.DS_Store
+
+# Build
+**/build
+**/out
+**/captures
+**/.externalNativeBuild
+**/.cxx
+
+# IntelliJ / Android Studio
+**/.idea/*
+!**/.idea/codeStyles
+!**/.idea/inspectionProfiles
+**/.idea/caches
+**/.idea/libraries
+**/.idea/modules.xml
+**/.idea/workspace.xml
+**/.idea/navEditor.xml
+
+# Compose
+**/.compose/
+
+# KAPT / KSP
+**/kapt/
+**/ksp/
+
+# Firebase
+**/app/google-services.json
+firebase-debug.log
+.firebaserc
+
+# Keystore
+**/*.jks
+**/*.keystore
+
+# Logs
+**/*.log

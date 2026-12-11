@@ -1,0 +1,47 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function logado() {
+      return request.auth != null;
+    }
+
+    function somenteAgregados() {
+      return request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['notaMedia', 'totalAvaliacoes']);
+    }
+
+    match /usuarios/{uid} {
+      allow read: if logado();
+      allow create, update, delete: if logado() && request.auth.uid == uid;
+
+      match /favoritos/{restauranteId} {
+        allow read, write: if logado() && request.auth.uid == uid;
+      }
+    }
+
+    match /restaurantes/{restauranteId} {
+      allow read: if logado();
+      allow create: if logado() && request.resource.data.donoUid == request.auth.uid;
+      allow update: if logado() && (resource.data.donoUid == request.auth.uid || somenteAgregados());
+      allow delete: if logado() && resource.data.donoUid == request.auth.uid;
+
+      match /pratos/{pratoId} {
+        allow read: if logado();
+        allow create, delete: if logado()
+          && get(/databases/$(database)/documents/restaurantes/$(restauranteId)).data.donoUid == request.auth.uid;
+        allow update: if logado() && (
+             get(/databases/$(database)/documents/restaurantes/$(restauranteId)).data.donoUid == request.auth.uid
+             || somenteAgregados()
+        );
+      }
+    }
+
+    match /avaliacoes/{avaliacaoId} {
+      allow read: if logado();
+      allow create: if logado() && request.resource.data.autorUid == request.auth.uid;
+      allow update, delete: if logado() && resource.data.autorUid == request.auth.uid;
+    }
+  }
+}
